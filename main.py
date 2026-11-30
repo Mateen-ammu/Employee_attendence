@@ -6,21 +6,25 @@ from jose.exceptions import JWTError
 import mysql.connector
 import bcrypt
 from datetime import datetime, timedelta, timezone
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = FastAPI(
     title="Employee Attendance System API",
     version="1.0"
 )
 
-SECRET_KEY = "attendance123"
-ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 30
+SECRET_KEY = os.getenv("SECRET_KEY")
+ALGORITHM = os.getenv("ALGORITHM")
+ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES"))
 
 connection = mysql.connector.connect(
-    host="localhost",
-    user="root",
-    password="root123",
-    database="Employee_attendance_system"
+    host=os.getenv("DB_HOST"),
+    user=os.getenv("DB_USER"),
+    password=os.getenv("DB_PASSWORD"),
+    database=os.getenv("DB_NAME")
 )
 
 cursor = connection.cursor(dictionary=True)
